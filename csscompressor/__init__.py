@@ -20,7 +20,7 @@ import re
 
 
 _url_re = re.compile(r'''(url)\s*\(\s*(['"]?)data\:''', re.I)
-_calc_re = re.compile(r'(calc)\s*\(', re.I)
+_calc_re = re.compile(r'(calc|min|max|clamp)\s*\(', re.I)
 _hsl_re = re.compile(r'(hsl|hsla)\s*\(', re.I)
 _ws_re = re.compile(r'\s+')
 _str_re = re.compile(r'''("([^\\"]|\\.|\\)*")|('([^\\']|\\.|\\)*')''')
@@ -117,6 +117,8 @@ def _preserve_call_tokens(css, regexp, preserved_tokens, remove_ws=False):
     nest_term = None
 
     for match in regexp.finditer(css):
+        if match.start() < append_idx:
+            continue  # Already preserved inside an outer function.
         name = match.group(1)
         start_idx = match.start(0) + len(name) + 1 # "len" of "url("
 
