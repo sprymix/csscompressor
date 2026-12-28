@@ -53,6 +53,12 @@ class Tests(unittest.TestCase):
         '''
         self.assertRaises(ValueError, compress, input)
 
+    def test_comparison_functions(self):
+        expr = "max(-8px, 12px + (800px - 100vw) / 30)"
+        assert compress(expr) == expr
+        expr = "clamp(0px, min(2vw, calc(1px + 3%)), 10px)"
+        assert compress(expr) == expr
+
     def test_nested_1(self):
         input = '''
             a { width: calc( (10vh - 100px) / 4 + 30px ) }
